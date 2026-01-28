@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierluigi Monaco | Finance Automation & AI Orchestration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* CORE SETUP */
+* { box-sizing: border-box; }
+
+body {
+    background-color: #1a1a1a;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+    margin: 0;
+    min-height: 100vh;
+    padding: 50px 0;
+    place-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.slide-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    height: 720px;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px 70px; 
+    position: relative;
+    width: 1280px;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.overlay-navy { background: linear-gradient(135deg, rgba(0, 33, 71, 0.95) 0%, rgba(0, 10, 30, 0.85) 100%); }
+.overlay-light { background: linear-gradient(135deg, rgba(245, 247, 250, 0.97) 0%, rgba(255, 255, 255, 0.92) 100%); }
+
+.slide-content-wrapper { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+h2.slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #002147;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2.slide-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background-color: #c5a059;
+}
+
+h2.slide-subtitle {
+    font-size: 22px;
+    font-weight: 300;
+    color: #555;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.text-gold { color: #c5a059; }
+
+/* 1. COVER SLIDE */
+#slide1 { background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1950&q=80'); }
+.title-slide-content { text-align: center; max-width: 1000px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.2); padding: 60px; background: rgba(0, 33, 71, 0.4); backdrop-filter: blur(5px); }
+.title-slide-content .subtitle { font-size: 24px; color: #e0e0e0; font-weight: 300; margin-bottom: 50px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 30px; display: inline-block; }
+.title-footer { display: flex; justify-content: center; gap: 40px; font-size: 16px; color: #c5a059; font-weight: 500; text-transform: uppercase; }
+.title-footer a { color: #c5a059; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.3s; }
+
+/* 2. CASE STUDY SLIDES */
+.case-study-slide { background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1950&q=80'); color: #333; }
+.three-column-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; }
+.column-tile { background-color: #ffffff; padding: 25px; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid #ddd; }
+.column-tile.challenge { border-left-color: #d9534f; }
+.column-tile.action { border-left-color: #002147; }
+.column-tile.results { border-left-color: #28a745; background-color: #fcfcfc; }
+.tile-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; }
+.tile-header h3 { margin: 0; font-size: 16px; text-transform: uppercase; color: #333; }
+.tile-content { font-size: 14px; line-height: 1.5; color: #555; }
+.tile-content ul { list-style: none; padding: 0; }
+.tile-content li { margin-bottom: 8px; position: relative; padding-left: 15px; }
+.tile-content li::before { content: "•"; color: #c5a059; position: absolute; left: 0; }
+
+/* 3. CLOSING SLIDE */
+#slide5 { background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1950&q=80'); }
+.closing-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center; width: 100%; }
+.closing-text h2 { font-family: 'Playfair Display', serif; font-size: 54px; color: #ffffff; margin-bottom: 20px; line-height: 1.1; }
+.closing-quote { font-size: 22px; line-height: 1.5; color: #e0e0e0; border-left: 4px solid #c5a059; padding-left: 20px; margin-bottom: 30px; font-style: italic; font-weight: 300; }
+.contact-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); }
+.contact-item { display: flex; align-items: center; gap: 12px; font-size: 16px; margin-bottom: 15px; color: #ffffff; }
+.contact-item i { color: #c5a059; width: 20px; text-align: center; }
+.contact-item a { color: #ffffff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1">
+    <div class="overlay overlay-navy"></div>
+    <div class="slide-content-wrapper">
+        <div class="title-slide-content">
+            <h1>Finance Automation &<br><span class="text-gold">Agentic AI Strategy</span></h1>
+            <p class="subtitle">Orchestrating Scalable Systems: From Process Intelligence to Autonomous Finance</p>
+            <div class="title-footer">
+                <span><i class="fa-solid fa-user"></i> Pierluigi Monaco</span>
+                <span><i class="fa-solid fa-location-dot"></i> Milan, Italy</span>
+                <span><a href="https://www.linkedin.com/in/pierluigimonaco/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container case-study-slide" id="slide2">
+    <div class="overlay overlay-light"></div>
+    <div class="slide-content-wrapper">
+        <h2 class="slide-title">Business Model Transformation</h2>
+        <h2 class="slide-subtitle">Strategy: License to Subscription (SaaS)</h2>
+        <div class="three-column-grid">
+            <div class="column-tile challenge">
+                <div class="tile-header"><i class="fa-solid fa-mountain"></i><h3>The Challenge</h3></div>
+                <div class="tile-content"><p>Transitioning a legacy customer base to a recurring Cloud/SaaS model without eroding revenue on a <strong>$58M portfolio</strong>.</p></div>
+            </div>
+            <div class="column-tile action">
+                <div class="tile-header"><i class="fa-solid fa-chess-knight"></i><h3>My Action</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>Governance Architect:</strong> Designed P&L models for ARR/MRR shift.</li>
+                        <li><strong>Deal Structuring:</strong> Focused on Total Contract Value (TCV).</li>
+                        <li><strong>Negotiation:</strong> Closed $4M+ in strategic cloud contracts.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="column-tile results">
+                <div class="tile-header"><i class="fa-solid fa-chart-line"></i><h3>The Results</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>+$6.9M</strong> in new corporate subscription business.</li>
+                        <li><strong>Churn Reduced:</strong> Dropped from 20% to 10%.</li>
+                        <li><strong>Value:</strong> 15% higher average contract value.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container case-study-slide" id="slide3">
+    <div class="overlay overlay-light"></div>
+    <div class="slide-content-wrapper">
+        <h2 class="slide-title">AI Workflow Orchestration</h2>
+        <h2 class="slide-subtitle">Systems: Automation & Scalability</h2>
+        <div class="three-column-grid">
+            <div class="column-tile challenge">
+                <div class="tile-header"><i class="fa-solid fa-layer-group"></i><h3>The Challenge</h3></div>
+                <div class="tile-content"><p>Managing a <strong>$95M</strong> cost structure while scaling bid volume without increasing headcount.</p></div>
+            </div>
+            <div class="column-tile action">
+                <div class="tile-header"><i class="fa-solid fa-robot"></i><h3>My Action</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>Workflow Orchestration:</strong> Used <strong>n8n</strong> & Python agents to automate bid management and reporting.</li>
+                        <li><strong>Centralization:</strong> Standardized $9M in rebate processes.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="column-tile results">
+                <div class="tile-header"><i class="fa-solid fa-bolt"></i><h3>The Results</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>Productivity:</strong> 5% uplift for commercial teams.</li>
+                        <li><strong>Cost Savings:</strong> 15% OPEX reduction.</li>
+                        <li><strong>Accuracy:</strong> 20% improvement in forecast accuracy.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container case-study-slide" id="slide4">
+    <div class="overlay overlay-light"></div>
+    <div class="slide-content-wrapper">
+        <h2 class="slide-title">Decision Intelligence</h2>
+        <h2 class="slide-subtitle">Framework: Cynefin Applied to Finance</h2>
+        <div class="three-column-grid">
+            <div class="column-tile challenge">
+                <div class="tile-header"><i class="fa-solid fa-triangle-exclamation"></i><h3>The Challenge</h3></div>
+                <div class="tile-content"><p>Classifying financial complexity in hyper-inflationary markets (Turkey) to neutralize FX exposure on <strong>$35M+</strong>.</p></div>
+            </div>
+            <div class="column-tile action">
+                <div class="tile-header"><i class="fa-solid fa-shield-halved"></i><h3>My Action</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>Decision Mapping:</strong> Applied Cynefin to segregate "Complicated" vs "Complex" risks.</li>
+                        <li><strong>Currency Conversion:</strong> Led shift from Lira to USD.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="column-tile results">
+                <div class="tile-header"><i class="fa-solid fa-scale-balanced"></i><h3>The Results</h3></div>
+                <div class="tile-content">
+                    <ul>
+                        <li><strong>Risk Neutralized:</strong> 100% FX exposure elimination.</li>
+                        <li><strong>Compliance:</strong> Zero-issue audit on US GAAP/IFRS.</li>
+                        <li><strong>Scalability:</strong> Reusable framework for volatile markets.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5">
+    <div class="overlay overlay-navy"></div>
+    <div class="slide-content-wrapper">
+        <div class="closing-layout">
+            <div class="closing-text">
+                <h2>Ready to Lead<br><span class="text-gold">The Agentic Revolution</span></h2>
+                <div class="closing-quote">
+                    "Merging the Cynefin framework with AI Orchestration to transform financial complexity into scalable, automated, and high-impact business systems."
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-item"><i class="fa-solid fa-user"></i><strong>Pierluigi Monaco</strong></div>
+                <div class="contact-item"><i class="fa-solid fa-phone"></i> +39 348 8513668</div>
+                <div class="contact-item"><i class="fa-solid fa-envelope"></i> pierluigimonaco2@gmail.com</div>
+                <div class="contact-item"><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/pierluigimonaco/" target="_blank">linkedin.com/in/pierluigimonaco</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
